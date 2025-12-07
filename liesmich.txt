@@ -1,0 +1,52 @@
+Proof of Concept – Website Change Monitor
+
+Sehr geehrter Leser,
+anbei findest du unser Proof-of-Concept-Projekt für eine Website Change Monitoring App.
+
+Die Anwendung wurde mit Nuxt 4, Drizzle ORM und dem internen Nitro.js-Backend entwickelt.
+Zusätzlich kommen folgende Module und Tools zum Einsatz:
+-Puppeteer als Headless-Browser zum Auslesen von Webseiteninhalten
+-OpenAI zur Analyse und zum Vergleich von Änderungen zwischen altem und neuem Crawling
+-Drizzle ORM zur Anbindung der NeonDB/PostgreSQL-Datenbank
+-Nuxt UI (in beiden Projekten: Landingpage und Hauptprojekt)
+-Playwright für End-to-End-Tests
+-Zod zur Validierung von Formulareingaben (ebenfalls in beiden Projekten)
+
+Funktionsweise:
+OpenAI wird im Projekt als einfacher Wrapper genutzt.
+Über Puppeteer wird die aktuelle URL gecrawlt und der reine Textinhalt extrahiert (ohne Quelltext).
+Anschließend wird der neue Crawl mit dem vorherigen Crawl verglichen.
+Der Vergleich wird mittels eines Prompts an OpenAI gesendet,
+das die Inhalte analysiert und Unterschiede herausarbeitet.
+
+Da das System für dieses POC bewusst sehr schlank gehalten ist, gibt es aktuell eine kleine Einschränkung:
+Leerzeichen und Punkte werden gelegentlich als Änderungen erkannt, obwohl faktisch keine Unterschiede bestehen.
+OpenAI weist im Response allerdings darauf hin, dass es sich um potenzielle Fehlinterpretionen handeln kann.
+
+Error Handling,Sicherheit und Code-Splitting(Komponent):
+Ein grundlegendes Error Handling ist implementiert, beispielsweise für fehlgeschlagene Requests oder API-Fehler.
+Das System ließe sich bewusst weiter verhärten und sicherer gestalten – durch den Zeitrahmen des POCs wurden jedoch nicht alle Optionen ausgeschöpft.
+
+Vor dem Hintergrund, dass es sich um ein Proof-of-Concept (z. B. für einen Kunden) handelt,
+war mir persönlich wichtig, zunächst etwas Funktionierendes zu erschaffen, das später weiter verfeinert werden kann.
+Ganz im Sinne von: "Just make it exist first – you can make it good later."
+
+Leider ist mir zum Ende hin die Zeit davon gelaufen, es lassen sich die Komponenten wesentlich weiter verschachtlen und
+vorallem sauberer aufbereiten. Aktuell sind Seiten recht umfangreich geworden.
+Da Die Funktionen nicht ausgelagert worden sind.
+
+Wahl des Tech-Stacks:
+Das Meta-Framework Nuxt ermöglicht eine sehr schnelle Entwicklung.
+Das Ecosystem ist umfangreich und modulbasiert – Funktionen lassen sich wie aus einem Bücherregal flexibel hinzufügen.
+Das System kann sehr schlank verwendet werden, aber bei Bedarf problemlos erweitert werden.
+Für einfache State-Verwaltung können useState oder Composables eingesetzt werden.
+Pinia wäre optional, war aber aufgrund des geringen Umfangs dieses POCs nicht notwendig.
+Ein gutes Beispiel für den Einsatz der Nuxt-Vorteile findet sich auch im Landingpage-Projekt.
+
+Für mich persönlich ist Nuxt bzw. Vue/Vite ein wesentlicher Bestandteil meiner täglichen Arbeit.
+
+
+Wir freuen uns auf einen tollen Austausch :)
+
+Viele Grüße
+Basti und Kremsi
